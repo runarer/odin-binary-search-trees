@@ -2,6 +2,9 @@ class Node {
   data = null;
   left = null;
   right = null;
+  constructor(d = null) {
+    this.data = d;
+  }
 }
 
 class Tree {
@@ -16,7 +19,31 @@ class Tree {
     this.root = buildTree(uniqAndSorted);
   }
 
-  insert(value) {} // 4
+  insert(value) {
+    if (this.root === null) {
+      this.root = new Node(value);
+      return;
+    }
+
+    let currentNode = this.root;
+    while (true) {
+      if (currentNode.data == value) break;
+      if (currentNode.data > value) {
+        if (currentNode.left !== null) {
+          currentNode = currentNode.left;
+          continue;
+        }
+        currentNode.left = new Node(value);
+      } else {
+        if (currentNode.right !== null) {
+          currentNode = currentNode.right;
+          continue;
+        }
+        currentNode.right = new Node(value);
+      }
+    }
+  }
+
   deleteItem(value) {} // 4
   find(value) {} // 5
   levelOrderForEach(callback) {} // 6
@@ -34,12 +61,13 @@ class Tree {
  */
 function buildTree(array) {
   if (array === undefined || array.length == 0) return null;
-  //if (array.length == 1) return new Node(array[0]);
+
   const centerIndex = Math.floor(array.length / 2);
-  const node = new Node();
+
+  const node = new Node(array[centerIndex]);
   node.left = buildTree(array.splice(0, centerIndex));
-  node.data = array[0];
   node.right = buildTree(array.splice(1));
+
   return node;
 }
 

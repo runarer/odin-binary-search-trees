@@ -4,5 +4,16 @@ let tree = new Tree([
   1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 81, 2, 12, 6345, 324, 786, 45, 123, 32,
   1122,
 ]);
-//console.log(tree);
+
+console.log("Base tree");
+prettyPrint(tree.root);
+
+const insertValue1 = 34;
+const insertValue2 = 1221;
+console.log(
+  `\n\nInsert values: ${insertValue1} ${insertValue1} ${insertValue2}`
+);
+tree.insert(insertValue1);
+tree.insert(insertValue1);
+tree.insert(insertValue2);
 prettyPrint(tree.root);
