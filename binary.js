@@ -92,7 +92,26 @@ class Tree {
     return currentNode;
   }
 
-  levelOrderForEach(callback) {} // 6
+  levelOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("callback needs to be a function!");
+    }
+
+    if (this.root === null) return;
+
+    const queue = [this.root];
+    while (queue.length > 0) {
+      let currentNode = queue.shift();
+      if (currentNode.left !== null) {
+        queue.push(currentNode.left);
+      }
+      if (currentNode.right !== null) {
+        queue.push(currentNode.right);
+      }
+      callback(currentNode);
+    }
+  }
+
   inOrderForEach(callback) {} // 7
   preOrderForEach(callback) {} // 7
   postOrderForEach(callback) {} // 7

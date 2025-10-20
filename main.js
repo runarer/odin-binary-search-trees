@@ -26,3 +26,12 @@ prettyPrint(tree.root);
 console.log(tree.find(12));
 console.log(tree.find(786));
 console.log(tree.find(450));
+
+try {
+  const fun = (node) => {
+    console.log(node.data);
+  };
+  tree.levelOrderForEach(fun);
+} catch (err) {
+  console.log(err);
+}
