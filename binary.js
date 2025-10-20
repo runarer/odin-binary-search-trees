@@ -44,7 +44,38 @@ class Tree {
     }
   }
 
-  deleteItem(value) {} // 4
+  deleteItem(value) {
+    this.root = this._deleteItem(value, this.root);
+  }
+
+  _deleteItem(value, root) {
+    if (root === null) return root;
+
+    if (root.data > value) {
+      root.left = this._deleteItem(value, root.left);
+    } else if (root.data < value) {
+      root.right = this._deleteItem(value, root.right);
+    } else {
+      // We have found the node to remove.
+      // One or no children.
+      if (root.left === null) {
+        return root.right;
+      }
+      if (root.right === null) {
+        return root.left;
+      }
+
+      // Two children, first find successor
+      let successor = root.right;
+      while (successor !== null && successor.left !== null) {
+        successor = successor.left;
+      }
+      root.data = successor.data;
+      root.right = this._deleteItem(successor.data, root.right);
+    }
+    return root;
+  }
+
   find(value) {} // 5
   levelOrderForEach(callback) {} // 6
   inOrderForEach(callback) {} // 7

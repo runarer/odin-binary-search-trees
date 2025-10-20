@@ -17,3 +17,8 @@ tree.insert(insertValue1);
 tree.insert(insertValue1);
 tree.insert(insertValue2);
 prettyPrint(tree.root);
+
+tree.deleteItem(8);
+tree.deleteItem(302);
+tree.deleteItem(5);
+prettyPrint(tree.root);
