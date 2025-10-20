@@ -67,6 +67,9 @@ prettyPrint(tree.root);
 // console.log(tree.height(700));
 // console.log(tree.height(12));
 
-console.log(tree.depth(7));
-console.log(tree.depth(100));
-console.log(tree.depth(12));
+// console.log(tree.depth(7));
+// console.log(tree.depth(100));
+// console.log(tree.depth(12));
+
+tree.rebalance();
+prettyPrint(tree.root);

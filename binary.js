@@ -183,8 +183,19 @@ class Tree {
     }
     return 0;
   }
+
   isBalanced() {} // 10
-  rebalance() {} // 11
+
+  rebalance() {
+    const array = [];
+    const fun = (item) => {
+      array.push(item);
+    };
+
+    this.inOrderForEach(fun);
+
+    this.root = buildTree(array);
+  } // 11
 }
 
 /**
