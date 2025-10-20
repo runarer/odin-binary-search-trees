@@ -108,13 +108,53 @@ class Tree {
       if (currentNode.right !== null) {
         queue.push(currentNode.right);
       }
-      callback(currentNode);
+      callback(currentNode.data);
     }
   }
 
-  inOrderForEach(callback) {} // 7
-  preOrderForEach(callback) {} // 7
-  postOrderForEach(callback) {} // 7
+  inOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("callback needs to be a function!");
+    }
+
+    this._inOrderForEach(callback, this.root);
+  }
+
+  _inOrderForEach(callback, root) {
+    if (root === null) return;
+    this._inOrderForEach(callback, root.left);
+    callback(root.data);
+    this._inOrderForEach(callback, root.right);
+  }
+
+  preOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("callback needs to be a function!");
+    }
+
+    this._preOrderForEach(callback, this.root);
+  }
+  _preOrderForEach(callback, root) {
+    if (root === null) return;
+    callback(root.data);
+    this._preOrderForEach(callback, root.left);
+    this._preOrderForEach(callback, root.right);
+  }
+
+  postOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("callback needs to be a function!");
+    }
+
+    this._postOrderForEach(callback, this.root);
+  }
+  _postOrderForEach(callback, root) {
+    if (root === null) return;
+    this._postOrderForEach(callback, root.left);
+    this._postOrderForEach(callback, root.right);
+    callback(root.data);
+  }
+
   height(value) {} // 8
   depth(value) {} // 9
   isBalanced() {} // 10

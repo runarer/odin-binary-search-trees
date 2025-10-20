@@ -23,15 +23,42 @@ tree.deleteItem(302);
 tree.deleteItem(5);
 prettyPrint(tree.root);
 
-console.log(tree.find(12));
-console.log(tree.find(786));
-console.log(tree.find(450));
+// console.log(tree.find(12));
+// console.log(tree.find(786));
+// console.log(tree.find(450));
+
+// try {
+//   const fun = (node) => {
+//     console.log(node.data);
+//   };
+//   tree.levelOrderForEach(fun);
+// } catch (err) {
+//   console.log(err);
+// }
+
+// try {
+//   const fun = (data) => {
+//     console.log(data);
+//   };
+//   tree.inOrderForEach(fun);
+// } catch (err) {
+//   console.log(err);
+// }
+
+// try {
+//   const fun = (data) => {
+//     console.log(data);
+//   };
+//   tree.preOrderForEach(fun);
+// } catch (err) {
+//   console.log(err);
+// }
 
 try {
-  const fun = (node) => {
-    console.log(node.data);
+  const fun = (data) => {
+    console.log(data);
   };
-  tree.levelOrderForEach(fun);
+  tree.postOrderForEach(fun);
 } catch (err) {
   console.log(err);
 }
