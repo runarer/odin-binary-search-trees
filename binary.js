@@ -155,7 +155,17 @@ class Tree {
     callback(root.data);
   }
 
-  height(value) {} // 8
+  height(value) {
+    let node = this.find(value);
+    if (node === null) return node;
+    return this._height(node);
+  }
+  _height(root) {
+    if (root === null) return 0;
+    if ((root.left === null) & (root.right === null)) return 0;
+    return Math.max(this._height(root.left), this._height(root.right)) + 1;
+  }
+
   depth(value) {} // 9
   isBalanced() {} // 10
   rebalance() {} // 11

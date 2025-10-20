@@ -54,11 +54,15 @@ prettyPrint(tree.root);
 //   console.log(err);
 // }
 
-try {
-  const fun = (data) => {
-    console.log(data);
-  };
-  tree.postOrderForEach(fun);
-} catch (err) {
-  console.log(err);
-}
+// try {
+//   const fun = (data) => {
+//     console.log(data);
+//   };
+//   tree.postOrderForEach(fun);
+// } catch (err) {
+//   console.log(err);
+// }
+
+console.log(tree.height(7));
+console.log(tree.height(700));
+console.log(tree.height(12));
