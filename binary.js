@@ -166,7 +166,23 @@ class Tree {
     return Math.max(this._height(root.left), this._height(root.right)) + 1;
   }
 
-  depth(value) {} // 9
+  depth(value) {
+    return this._depth(value, this.root);
+  }
+  _depth(value, root) {
+    if (root === null) return null;
+    if (root.data > value) {
+      const left = this._depth(value, root.left);
+      if (left !== null) return left + 1;
+      return left;
+    }
+    if (root.data < value) {
+      const right = this._depth(value, root.right);
+      if (right !== null) return right + 1;
+      return right;
+    }
+    return 0;
+  }
   isBalanced() {} // 10
   rebalance() {} // 11
 }

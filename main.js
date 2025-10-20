@@ -63,6 +63,10 @@ prettyPrint(tree.root);
 //   console.log(err);
 // }
 
-console.log(tree.height(7));
-console.log(tree.height(700));
-console.log(tree.height(12));
+// console.log(tree.height(7));
+// console.log(tree.height(700));
+// console.log(tree.height(12));
+
+console.log(tree.depth(7));
+console.log(tree.depth(100));
+console.log(tree.depth(12));
