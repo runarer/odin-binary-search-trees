@@ -76,7 +76,22 @@ class Tree {
     return root;
   }
 
-  find(value) {} // 5
+  find(value) {
+    let currentNode = this.root;
+
+    while (currentNode !== null) {
+      if (currentNode.data === value) {
+        break;
+      }
+      if (currentNode.data > value) {
+        currentNode = currentNode.left;
+      } else {
+        currentNode = currentNode.right;
+      }
+    }
+    return currentNode;
+  }
+
   levelOrderForEach(callback) {} // 6
   inOrderForEach(callback) {} // 7
   preOrderForEach(callback) {} // 7

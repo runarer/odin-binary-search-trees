@@ -22,3 +22,7 @@ tree.deleteItem(8);
 tree.deleteItem(302);
 tree.deleteItem(5);
 prettyPrint(tree.root);
+
+console.log(tree.find(12));
+console.log(tree.find(786));
+console.log(tree.find(450));
