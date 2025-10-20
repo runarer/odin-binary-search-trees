@@ -70,6 +70,7 @@ prettyPrint(tree.root);
 // console.log(tree.depth(7));
 // console.log(tree.depth(100));
 // console.log(tree.depth(12));
-
+console.log(tree.isBalanced());
 tree.rebalance();
+console.log(tree.isBalanced());
 prettyPrint(tree.root);

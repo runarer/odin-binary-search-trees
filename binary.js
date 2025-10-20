@@ -184,7 +184,22 @@ class Tree {
     return 0;
   }
 
-  isBalanced() {} // 10
+  isBalanced() {
+    // Recursion, postOrder.
+    if (this.root === null) return false; //Or is a non-existing tree balanced?
+
+    if (this._isBalanced(this.root) === false) return false;
+    return true;
+  }
+  _isBalanced(root) {
+    if (root === null) return 0;
+
+    const left = this._isBalanced(root.left);
+    const right = this._isBalanced(root.right);
+    if (left === false || right === false || Math.abs(left - right) > 1)
+      return false;
+    return Math.max(left, right) + 1;
+  }
 
   rebalance() {
     const array = [];
@@ -195,9 +210,8 @@ class Tree {
     this.inOrderForEach(fun);
 
     this.root = buildTree(array);
-  } // 11
+  }
 }
-
 /**
  * This will build the tree using recursion.
  */
